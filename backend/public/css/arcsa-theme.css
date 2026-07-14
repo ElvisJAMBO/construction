@@ -1,0 +1,113 @@
+/* ===================================================
+   ARCSA Company — Thème admin v2
+   #1A1F2E (dark) · #C9952A (gold) · #E8E4DC (béton)
+   =================================================== */
+
+:root {
+  --arcsa-dark:   #1A1F2E;
+  --arcsa-dark2:  #242938;
+  --arcsa-dark3:  #2e3446;
+  --arcsa-gold:   #C9952A;
+  --arcsa-gold2:  #E8B94A;
+  --arcsa-light:  rgba(232,228,220,0.85);
+  --arcsa-muted:  rgba(232,228,220,0.45);
+}
+
+/* ── Sidebar fond ── */
+.fi-sidebar { background-color: var(--arcsa-dark) !important; border-right: 1px solid rgba(201,149,42,.18) !important; }
+.fi-sidebar-header, .fi-sidebar-header-ctn { background-color: var(--arcsa-dark) !important; border-bottom: 1px solid rgba(201,149,42,.18) !important; }
+.fi-sidebar-footer { background-color: var(--arcsa-dark) !important; border-top: 1px solid rgba(201,149,42,.18) !important; }
+
+/* ── Brand ARCSA ── */
+.fi-sidebar-header a, .fi-brand, [class*="fi-brand"] {
+  color: var(--arcsa-gold) !important;
+  font-weight: 700 !important;
+  letter-spacing: .06em !important;
+  text-transform: uppercase !important;
+}
+
+/* ── Groupes nav (DEMANDES, CATALOGUE…) ── */
+.fi-sidebar-group-btn { cursor: default !important; }
+.fi-sidebar-group-btn span,
+.fi-sidebar-group-btn > * { color: var(--arcsa-muted) !important; font-size: .68rem !important; text-transform: uppercase !important; letter-spacing: .1em !important; font-weight: 600 !important; }
+.fi-sidebar-group-label { color: var(--arcsa-muted) !important; }
+
+/* ── Items de navigation ── */
+.fi-sidebar-item-btn {
+  color: var(--arcsa-light) !important;
+  border-radius: 0 !important;
+  margin-inline: 0 !important;
+  padding-left: 1rem !important;
+  transition: background .15s, color .15s, border-left .15s !important;
+}
+.fi-sidebar-item-btn:hover {
+  background-color: rgba(201,149,42,.12) !important;
+  color: var(--arcsa-gold) !important;
+  padding-left: 1.25rem !important;
+}
+/* Item actif */
+.fi-sidebar-item-btn[aria-current],
+.fi-sidebar-item-btn.fi-active {
+  background-color: rgba(201,149,42,.18) !important;
+  color: var(--arcsa-gold) !important;
+  border-left: 3px solid var(--arcsa-gold) !important;
+  font-weight: 600 !important;
+}
+/* Icône dans les items */
+.fi-sidebar-item-btn svg, .fi-sidebar-item-btn .fi-icon { color: inherit !important; }
+
+/* ── Collapse icon ── */
+.fi-sidebar-group-collapse-btn, .fi-topbar-open-sidebar-btn, .fi-topbar-close-sidebar-btn,
+.fi-topbar-open-collapse-sidebar-btn, .fi-topbar-close-collapse-sidebar-btn,
+.fi-sidebar-open-collapse-sidebar-btn, .fi-sidebar-close-collapse-sidebar-btn {
+  color: var(--arcsa-muted) !important;
+}
+
+/* ── Topbar ── */
+.fi-topbar, .fi-topbar nav { background-color: var(--arcsa-dark) !important; border-bottom: 1px solid rgba(201,149,42,.18) !important; }
+.fi-topbar .fi-icon-btn, .fi-topbar button { color: var(--arcsa-muted) !important; }
+.fi-topbar .fi-icon-btn:hover { color: var(--arcsa-gold) !important; }
+
+/* ── Fond général des pages ── */
+.fi-main, body { background-color: #EDEBE4 !important; }
+
+/* ── Breadcrumb ── */
+.fi-breadcrumb-item:last-child a, .fi-breadcrumb-item.fi-active { color: var(--arcsa-gold) !important; }
+
+/* ── Page header (bandeau titre) ── */
+.fi-header { background-color: #fff !important; border-bottom: 1px solid #e5e7eb !important; }
+.fi-header-heading { color: var(--arcsa-dark) !important; font-weight: 700 !important; }
+
+/* ── Cards / Sections ── */
+.fi-section, .fi-fo-section { background-color: #fff !important; border: 1px solid #e5e7eb !important; }
+.fi-wi { background-color: #fff !important; }
+
+/* ── Boutons primaires → or ── */
+.fi-btn[class*="fi-color-primary"] {
+  background-color: var(--arcsa-gold) !important;
+  color: var(--arcsa-dark) !important;
+  font-weight: 700 !important;
+  border: none !important;
+}
+.fi-btn[class*="fi-color-primary"]:hover { background-color: var(--arcsa-gold2) !important; }
+
+/* ── Tableaux : survol ── */
+.fi-ta-row:hover td { background-color: rgba(201,149,42,.05) !important; }
+
+/* ── Champs focus ── */
+.fi-input:focus, input:focus, textarea:focus, select:focus {
+  outline-color: var(--arcsa-gold) !important;
+  border-color: var(--arcsa-gold) !important;
+  box-shadow: 0 0 0 2px rgba(201,149,42,.2) !important;
+}
+
+/* ── Toggle / Checkbox actif ── */
+[data-checked] .fi-fo-toggle-btn { background-color: var(--arcsa-gold) !important; }
+input[type="checkbox"]:checked { accent-color: var(--arcsa-gold) !important; }
+
+/* ── Stats overview widget ── */
+.fi-wi-stats-overview-stat { border-top: 3px solid var(--arcsa-gold) !important; }
+.fi-wi-stats-overview-stat-value { color: var(--arcsa-gold) !important; font-size: 2rem !important; font-weight: 700 !important; }
+
+/* ── Avatar utilisateur topbar ── */
+.fi-user-avatar { background-color: var(--arcsa-gold) !important; color: var(--arcsa-dark) !important; }
