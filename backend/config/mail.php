@@ -3,6 +3,12 @@
 return [
 
     /*
+    | Email de l'administrateur ARCSA — destinataire des notifications devis/contact.
+    | Défini via ARCSA_ADMIN_EMAIL dans .env
+    */
+    'arcsa_admin' => env('ARCSA_ADMIN_EMAIL', 'admin@arcsa.com'),
+
+    /*
     |--------------------------------------------------------------------------
     | Default Mailer
     |--------------------------------------------------------------------------
