@@ -9,7 +9,7 @@ class Produit extends Model
     protected $table = 'produits';
 
     protected $fillable = [
-        'ref', 'nom', 'categorie', 'description',
+        'ref', 'nom', 'categorie', 'description', 'image',
         'specifications', 'unite', 'prix_unitaire', 'actif', 'ordre',
     ];
 

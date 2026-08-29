@@ -38,6 +38,18 @@ class ProduitResource extends Resource
                 Forms\Components\TextInput::make('unite')->required()->label('Unité de vente'),
                 Forms\Components\TextInput::make('prix_unitaire')->numeric()->label('Prix unitaire (FCFA)'),
             ])->columns(2),
+            Section::make('Photo du produit')->schema([
+                Forms\Components\FileUpload::make('image')
+                    ->label('Image principale')
+                    ->image()
+                    ->disk('public')
+                    ->directory('produits')
+                    ->imagePreviewHeight('200')
+                    ->maxSize(3072)
+                    ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])
+                    ->downloadable()
+                    ->columnSpanFull(),
+            ]),
             Section::make('Description')->schema([
                 Forms\Components\Textarea::make('description')->required()->rows(3),
                 Forms\Components\Repeater::make('specifications')->schema([
@@ -54,11 +66,16 @@ class ProduitResource extends Resource
     public static function table(Table $table): Table
     {
         return $table->columns([
+            Tables\Columns\ImageColumn::make('image')
+                ->label('Photo')
+                ->disk('public')
+                ->square()
+                ->size(50),
             Tables\Columns\TextColumn::make('ref')->searchable()->sortable(),
             Tables\Columns\TextColumn::make('nom')->searchable()->sortable(),
             Tables\Columns\TextColumn::make('categorie')->badge(),
             Tables\Columns\TextColumn::make('unite'),
-            Tables\Columns\TextColumn::make('prix_unitaire')->label('Prix'),
+            Tables\Columns\TextColumn::make('prix_unitaire')->label('Prix (FCFA)')->numeric()->sortable(),
             Tables\Columns\IconColumn::make('actif')->boolean(),
         ])->filters([
             Tables\Filters\SelectFilter::make('categorie')->options([
